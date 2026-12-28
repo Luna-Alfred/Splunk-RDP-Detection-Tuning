@@ -1,0 +1,20 @@
+index=main sourcetype=WinEventLog:Security EventCode=4625 Logon_Type=10
+| bin _time span=5m
+| stats count as failed_attempts
+    dc(Account_Name) as accounts_targeted
+    values(Account_Name) as account_names
+    values(ComputerName) as affected_hosts
+    by _time IpAddress
+| where failed_attempts >= 5
+| eval priority=case(
+    accounts_targeted >= 3, "High",
+    accounts_targeted == 2, "Medium",
+    true(), "Review"
+)
+| eval investigation_note=case(
+    accounts_targeted >= 3, "Multiple accounts targeted - investigate possible password spraying",
+    accounts_targeted == 1, "Single account targeted - validate possible user error or repeated guessing",
+    true(), "Review authentication activity and source"
+)
+| table _time IpAddress failed_attempts accounts_targeted account_names affected_hosts priority investigation_note
+| sort - failed_attempts
