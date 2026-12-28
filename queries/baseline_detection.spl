@@ -1,0 +1,9 @@
+index=main sourcetype=WinEventLog:Security EventCode=4625 Logon_Type=10
+| bin _time span=5m
+| stats count as failed_attempts
+    values(Account_Name) as accounts
+    values(ComputerName) as hosts
+    by _time IpAddress
+| where failed_attempts >= 5
+| eval alert_name="Repeated Failed RDP Logons"
+| table _time IpAddress failed_attempts accounts hosts alert_name
