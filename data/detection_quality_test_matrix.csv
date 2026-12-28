@@ -1,0 +1,7 @@
+Test_ID,Scenario,Expected_Detection,Quality_Area
+DQ01,Five failed RDP attempts against one account,Alert,Accuracy
+DQ02,Five failed RDP attempts against five accounts,Alert - High Priority,Coverage
+DQ03,Four failed RDP attempts,No Alert,Threshold
+DQ04,Failed local logons,No Alert,Detection Scope
+DQ05,Missing source IP address,Potential Detection Gap,Data Quality
+DQ06,Attempts split across two five-minute buckets,Potential Missed Alert,False Negative Risk
