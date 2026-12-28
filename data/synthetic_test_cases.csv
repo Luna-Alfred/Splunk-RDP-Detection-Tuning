@@ -1,0 +1,6 @@
+Test_ID,Scenario,Source_IP,Accounts_Targeted,Failed_Attempts,Expected_Result
+TC01,One user repeatedly enters incorrect password,198.51.100.24,1,5,Review
+TC02,One source targets five different accounts,203.0.113.10,5,5,High
+TC03,One account receives six failed login attempts,192.0.2.45,1,6,Review
+TC04,Only four failed login attempts occur,198.51.100.80,1,4,No Alert
+TC05,Three accounts receive repeated failed login attempts,203.0.113.77,3,8,High
