@@ -24,4 +24,23 @@ The exercise compares a baseline Splunk detection with an improved version that 
 - Detection quality assessment.
 - Security investigation documentation.
 
+
+## Detection Quality Assessment
+
+A detection quality assessment was conducted to evaluate the repeated failed RDP logon detection.
+
+The assessment considers:
+
+- Detection accuracy.
+- False-positive and false-negative risks.
+- Authentication event coverage.
+- Log quality and field reliability.
+- Detection thresholds and time-window limitations.
+- Precision and recall measurement requirements.
+
+### Additional files
+
+- `reports/detection_quality_assessment.md`
+- `data/detection_quality_test_matrix.csv`
+
 **Testing note:** The examples use synthetic data. The SPL queries have not been validated in a live Splunk deployment.
